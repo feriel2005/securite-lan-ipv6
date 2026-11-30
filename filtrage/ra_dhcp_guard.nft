@@ -1,0 +1,29 @@
+#!/usr/sbin/nft -f
+#
+# ra_dhcp_guard.nft — RA Guard + DHCPv6 Guard (filtrage du premier saut)
+#
+# À charger DANS LE CONTENEUR br-hosts, sur le pont br0 (CONTRAT.md §4) :
+#   docker exec clab-ipv6lab-br-hosts nft -f /chemin/vers/ra_dhcp_guard.nft
+#
+# Principe : filtrage POSITIONNEL (RFC 6105 pour le RA Guard, RFC 7610 /
+# DHCPv6-Shield pour le DHCPv6 Guard) — on ne regarde pas le contenu du
+# paquet, seulement par quel port il est entré. Seul eth1 (port du routeur,
+# CONTRAT.md §4) a le droit d'émettre des RA ou des messages serveur DHCPv6.
+# eth2, eth3, eth4 (victim1, victim2, attacker) sont des ports non fiables.
+
+table bridge filtrage {
+    chain forward {
+        type filter hook forward priority 0; policy accept;
+
+        # --- RA Guard ---
+        # ICMPv6 type 134 (Router Advertisement) : rejeté s'il n'entre pas
+        # par le port du routeur.
+        iifname != "eth1" icmpv6 type nd-router-advert counter drop comment "RA Guard : faux routeur"
+
+        # --- DHCPv6 Guard ---
+        # Port source UDP 547 = messages *serveur* (Advertise/Reply/Reconfigure).
+        # Les messages *client* (port 546) ne sont pas filtrés : un client
+        # peut légitimement se trouver sur n'importe quel port non fiable.
+        iifname != "eth1" udp sport 547 counter drop comment "DHCPv6 Guard : faux serveur"
+    }
+}

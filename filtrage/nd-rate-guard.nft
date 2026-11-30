@@ -1,0 +1,34 @@
+#!/usr/sbin/nft -f
+# filtrage/nd-rate-guard.nft  
+# ND Guard : anti-usurpation du routeur (NA) + limitation de debit des NS.
+# A appliquer DANS le conteneur br-hosts, sur le pont Linux br0.
+#   docker exec -i clab-ipv6lab-br-hosts nft -f - < filtrage/nd-rate-guard.nft
+# Ports (CONTRAT §4) : eth1 = routeur (confiance) ; eth2, eth3, eth4 = non fiables.
+
+# On repart de zero : relancer le fichier ne duplique pas les regles.
+table bridge nd_guard
+delete table bridge nd_guard
+
+table bridge nd_guard {
+
+    # Compteurs 
+    counter na_spoof_bloques { }
+    counter ns_flood_bloques { }
+
+    chain forward {
+        # hook forward du pont, priorite "filter" (-200 en famille bridge)
+        type filter hook forward priority filter; policy accept;
+
+        # Regle 1 (anti na_spoof.py) : un NA dont la cible est le routeur
+        # n'a le droit de venir QUE de eth1.
+        ether type ip6 iifname { "eth2", "eth3", "eth4" } icmpv6 type nd-neighbor-advert \
+            icmpv6 taddr { 2001:db8:10:10::1, fe80::1 } \
+            counter name na_spoof_bloques drop
+
+        # Regle 2 (anti ns_flood.py) : au plus 20 NS/seconde par port non fiable
+        # (rafale de 30 tolerée). Le surplus est jete.
+        ether type ip6 iifname { "eth2", "eth3", "eth4" } icmpv6 type nd-neighbor-solicit \
+            meter ns_par_port { iifname limit rate over 20/second burst 30 packets } \
+            counter name ns_flood_bloques drop
+    }
+}
