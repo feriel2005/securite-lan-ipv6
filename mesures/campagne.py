@@ -1,5 +1,6 @@
 import argparse
 import csv
+import json
 import os
 import re
 import subprocess
@@ -13,6 +14,9 @@ LAB = "clab-ipv6lab"
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(RACINE, "mesures", "resultats.csv")
 CAPTURES = os.path.join(RACINE, "mesures", "captures")
+FILTRAGE = os.path.join(RACINE, "filtrage")
+RA_DHCP_GUARD = os.path.join(FILTRAGE, "ra_dhcp_guard.nft")
+ND_RATE_GUARD = os.path.join(FILTRAGE, "nd-rate-guard.nft")
 CIBLE_PING = "2001:db8:10:20::10"          # serveur dhcp, hors VLAN 10
 ROUTEUR_IP = "2001:db8:10:10::1"
 VICTIME_IP = "2001:db8:10:10::10"
@@ -33,6 +37,71 @@ def mac_routeur():
     if r.returncode != 0 or not r.stdout.strip():
         sys.exit("[ERREUR] impossible de lire la MAC du routeur : le lab est-il déployé ?")
     return r.stdout.strip()
+
+
+def appliquer_regles_filtrage():
+    """Charge les DEUX jeux de règles (RA/DHCPv6 Guard + ND Guard) dans
+    br-hosts. Sans ça, lancer la campagne en phase 'apres' ne protège rien :
+    les scripts d'attaque sont identiques en 'avant' et en 'apres', seule la
+    présence des règles nftables change le résultat."""
+    print(">>> Chargement des règles nftables (RA/DHCPv6 Guard + ND Guard) dans br-hosts")
+    for chemin in (RA_DHCP_GUARD, ND_RATE_GUARD):
+        if not os.path.exists(chemin):
+            sys.exit(f"[ERREUR] fichier introuvable : {chemin}")
+        with open(chemin) as f:
+            r = subprocess.run(["docker", "exec", "-i", f"{LAB}-br-hosts", "nft", "-f", "-"],
+                                stdin=f, capture_output=True, text=True, timeout=15)
+        if r.returncode != 0:
+            sys.exit(f"[ERREUR] échec du chargement de {os.path.basename(chemin)} :\n{r.stderr}")
+    verif = docker_exec("br-hosts", "nft", "list", "ruleset", timeout=10).stdout
+    manquantes = [t for t in ("filtrage", "nd_guard") if f"table bridge {t}" not in verif]
+    if manquantes:
+        sys.exit(f"[ERREUR] table(s) absente(s) après chargement : {manquantes} -- "
+                 "vérifier le contenu des .nft dans filtrage/")
+    print("    OK : tables 'filtrage' (RA/DHCPv6 Guard) et 'nd_guard' (ND Guard) actives sur br-hosts.")
+
+
+def retirer_regles_filtrage():
+    """Retire les deux tables pour garantir qu'une campagne 'avant' tourne
+    bien sans aucune protection (au cas où des règles seraient restées
+    chargées d'un essai précédent)."""
+    for table in ("filtrage", "nd_guard"):
+        docker_exec("br-hosts", "nft", "delete", "table", "bridge", table, timeout=10)
+    print(">>> Règles nftables retirées de br-hosts (état 'avant' garanti, sans protection).")
+
+
+def lire_bilan_detecteur(chemin_log):
+    """Relit le log du détecteur (Dora) et en extrait la ligne JSON '# bilan
+    {...}' écrite par detection.py à la fin de son exécution."""
+    try:
+        with open(chemin_log) as f:
+            contenu = f.read()
+    except OSError:
+        return None
+    for ligne in reversed(contenu.splitlines()):
+        if ligne.startswith("# bilan "):
+            try:
+                return json.loads(ligne[len("# bilan "):])
+            except json.JSONDecodeError:
+                return None
+    return None
+
+
+def remplir_faux_positif(phase, attaque, essai, valeur):
+    """Écrit dans la colonne faux_positif le nombre de RA légitimes bloqués
+    (vu par detection.py) -- sinon cette colonne reste vide/0 pour toujours
+    et analyse.py annonce 0% de faux positifs quoi qu'il arrive."""
+    if valeur is None:
+        return
+    idx, lignes = derniere_ligne_csv(phase, attaque, essai)
+    if idx is None:
+        print(f"    [ATTENTION] aucune ligne {phase},{attaque},{essai} à compléter (faux_positif).")
+        return
+    if not lignes[idx][6]:
+        lignes[idx][6] = str(valeur)
+        with open(CSV_PATH, "w", newline="") as f:
+            csv.writer(f).writerows(lignes)
+        print(f"    [COMPLETE] ligne {idx + 1} : faux_positif={valeur} (RA légitimes bloqués)")
 
 
 def remise_a_zero():
@@ -189,6 +258,9 @@ def un_essai(nom, phase, essai, duree, mac):
         print(f"    (pas de preuve côté victime pour {nom}, succes reste tel quel)")
 
     proc_det.wait(timeout=15)
+    bilan = lire_bilan_detecteur(chemin_log)
+    if bilan:
+        remplir_faux_positif(phase, nom, essai, bilan.get("ra_legitimes_bloques"))
     remise_a_zero()
     print(f"    log détecteur : {chemin_log}")
     idx, lignes = derniere_ligne_csv(phase, nom, essai)
@@ -210,6 +282,11 @@ def main():
     mac = mac_routeur()
     print(f"[*] MAC du routeur : {mac}  |  phase={args.phase}  "
           f"attaques={args.attaques}  essais={args.essais}  duree={args.duree}s")
+
+    if args.phase == "apres":
+        appliquer_regles_filtrage()
+    else:
+        retirer_regles_filtrage()
 
     for nom in args.attaques:
         for n in range(1, args.essais + 1):

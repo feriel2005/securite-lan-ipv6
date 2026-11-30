@@ -11,6 +11,11 @@
 # CONTRAT.md §4) a le droit d'émettre des RA ou des messages serveur DHCPv6.
 # eth2, eth3, eth4 (victim1, victim2, attacker) sont des ports non fiables.
 
+# On repart de zéro à chaque chargement (évite l'erreur "File exists" si le
+# script tourne deux fois de suite sans "nft delete" entre les deux).
+table bridge filtrage
+delete table bridge filtrage
+
 table bridge filtrage {
     chain forward {
         type filter hook forward priority 0; policy accept;

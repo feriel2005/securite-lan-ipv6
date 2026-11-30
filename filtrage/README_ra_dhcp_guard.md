@@ -11,7 +11,7 @@ théorique pour le détail des deux attaques et des deux défenses.
 | `faux_ra.py` | Attaque : envoie un faux Router Advertisement pour devenir route par défaut d'une victime. |
 | `faux_dhcpv6.py` | Attaque : fait tourner un faux serveur DHCPv6 qui répond à la place du vrai. |
 | `ra_dhcp_guard.nft` | Défense : règles nftables (famille `bridge`) qui rejettent ces deux attaques si elles n'entrent pas par le port du routeur (eth1). |
-| `executer_siala.sh` | Script unique qui enchaîne tout : attaques sans règles → chargement des règles → mêmes attaques avec règles → preuve. |
+| `executer.sh` | Script unique qui enchaîne tout : attaques sans règles → chargement des règles → mêmes attaques avec règles → preuve. |
 
 Les deux scripts Python et les règles nftables ont été testés en isolation
 (syntaxe, construction des paquets avec scapy, chargement nftables) avant
@@ -22,14 +22,14 @@ faire.
 
 - Le lab est déployé et sain : `sh lab/scripts/check-base.sh` passe sans erreur.
 - `python3-scapy` est déjà dans l'image `ipv6lab:1.0` (voir `docker/Dockerfile`), rien à installer dans les conteneurs.
-- Le script `executer_siala.sh` se lance **depuis l'hôte** (la VM), jamais depuis un conteneur : il pilote tout avec `docker cp` / `docker exec`.
+- Le script `executer.sh` se lance **depuis l'hôte** (la VM), jamais depuis un conteneur : il pilote tout avec `docker cp` / `docker exec`.
 
 ## Comment lancer (un seul script, pas de commande par commande)
 
 ```sh
 cd filtrage
-chmod +x executer_siala.sh          # une seule fois
-./executer_siala.sh tout 1          # séquence complète, essai n°1
+chmod +x executer.sh          # une seule fois
+./executer.sh tout 1          # séquence complète, essai n°1
 ```
 
 Ce que fait `tout` dans l'ordre :
@@ -44,11 +44,11 @@ Ce que fait `tout` dans l'ordre :
 Commandes séparées si besoin de rejouer une seule étape :
 
 ```sh
-./executer_siala.sh avant 1        # attaques seules, sans règles
-./executer_siala.sh appliquer      # charge les règles
-./executer_siala.sh apres 1        # mêmes attaques, règles actives
-./executer_siala.sh preuve         # juste les compteurs nftables
-./executer_siala.sh nettoyer       # retire les règles pour recommencer
+./executer.sh avant 1        # attaques seules, sans règles
+./executer.sh appliquer      # charge les règles
+./executer.sh apres 1        # mêmes attaques, règles actives
+./executer.sh preuve         # juste les compteurs nftables
+./executer.sh nettoyer       # retire les règles pour recommencer
 ```
 
 ## Vérification manuelle complémentaire (côté victime)
@@ -70,7 +70,7 @@ du pont, cf. CONTRAT.md §4).
 
 ## Vidéo (1 min)
 
-Une fois `./executer_siala.sh tout 1` validé une première fois à blanc,
+Une fois `./executer.sh tout 1` validé une première fois à blanc,
 relancer la séquence `avant` / `appliquer` / `apres` / `preuve` en
 enregistrant l'écran — voir le script détaillé transmis plus tôt pour le
 minutage exact.
