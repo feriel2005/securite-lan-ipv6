@@ -1,0 +1,2 @@
+# detection phase=apres essai=1 mac_routeur=aa:c1:ab:f6:92:60 ports=['eth1', 'eth2', 'eth3', 'eth4']
+# bilan {"alertes": {}, "attaquant_mac": null, "ra_legitimes_vus": {"eth1": 25, "eth2": 25, "eth3": 25, "eth4": 25}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 56, "par_type": {}}

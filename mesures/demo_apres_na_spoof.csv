@@ -1,0 +1,2 @@
+phase,attaque,essai,succes,cache_voisins,latence_ms,faux_positif,commentaire,horodatage
+apres,na_spoof,1,0,,0.23,0,"ns_vus=1, na_envoyes=16, paquets_detournes=0, mode=mitm.",2026-11-30T20:38:08

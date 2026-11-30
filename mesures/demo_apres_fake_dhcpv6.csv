@@ -1,0 +1,2 @@
+phase,attaque,essai,succes,cache_voisins,latence_ms,faux_positif,commentaire,horodatage
+apres,fake_dhcpv6,1,0,,0.25,1,"solicits_vus=1, requests_vus=1, victoires=0, fake_dns=2001:db8:10:10::66.",2026-11-30T20:21:41

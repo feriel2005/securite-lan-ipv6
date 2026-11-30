@@ -1,0 +1,2 @@
+phase,attaque,essai,succes,cache_voisins,latence_ms,faux_positif,commentaire,horodatage
+apres,fake_ra,1,0,,0.38,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=0.",2026-11-30T20:30:47

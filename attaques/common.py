@@ -20,7 +20,10 @@ from datetime import datetime
 # mesures/resultats.csv est au même niveau que attaques/, donc on remonte
 # d'un dossier depuis ce fichier (attaques/common.py -> racine du projet -> mesures/)
 RACINE_PROJET = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSV_PATH = os.path.join(RACINE_PROJET, "mesures", "resultats.csv")
+CSV_PATH = os.environ.get(
+    "IPV6LAB_RESULTS_CSV",
+    os.path.join(RACINE_PROJET, "mesures", "resultats.csv"),
+)
 
 # Colonnes imposées par le CONTRAT.md (§7). On ajoute juste un horodatage
 # à la fin, purement informatif, qui ne casse pas le format imposé par les 7
@@ -66,11 +69,14 @@ def base_arg_parser(description):
 
 
 def log_resultat(attaque, phase, essai, succes, cache_voisins=None,
-                  latence_ms=None, faux_positif=False, commentaire=""):
+                  latence_ms=None, faux_positif=False, commentaire="", dry_run=False):
     """Ajoute une ligne au CSV commun mesures/resultats.csv.
     Crée le fichier et l'en-tête s'ils n'existent pas encore (premier appel
     de la campagne, par n'importe lequel des scripts).
     """
+    if dry_run:
+        print("[DRY-RUN] aucune ligne n'est ajoutée au CSV.")
+        return
     os.makedirs(os.path.dirname(CSV_PATH), exist_ok=True)
     fichier_neuf = not os.path.exists(CSV_PATH)
     with open(CSV_PATH, "a", newline="") as f:
