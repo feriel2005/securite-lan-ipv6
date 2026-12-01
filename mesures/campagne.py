@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -110,6 +111,30 @@ def sauvegarder_compteurs_nft(phase, attaque, essai):
         print(f"    compteurs nftables : {chemin}")
     else:
         print(f"    [ATTENTION] relevé nftables incomplet : {r.stderr.strip()}")
+
+
+def lire_compteur_ns_flood():
+    """Lit le compteur cumulatif de NS bloqués sur le pont du lab."""
+    r = docker_exec("br-hosts", "nft", "-a", "list", "table", "bridge", "nd_guard", timeout=10)
+    if r.returncode != 0:
+        return None
+    match = re.search(
+        r"counter\s+ns_flood_bloques\s*\{[^}]*?\bpackets\s+(\d+)",
+        r.stdout,
+        flags=re.DOTALL,
+    )
+    return int(match.group(1)) if match else None
+
+
+def ajouter_commentaire_csv(phase, attaque, essai, texte):
+    """Ajoute une preuve mesurée à la ligne CSV de l'essai."""
+    idx, lignes = derniere_ligne_csv(phase, attaque, essai)
+    if idx is None or len(lignes[idx]) < 8:
+        print(f"    [ATTENTION] ligne CSV introuvable pour la preuve {attaque} {essai}.")
+        return
+    lignes[idx][7] = (lignes[idx][7] + " " + texte).strip()
+    with open(CSV_PATH, "w", newline="") as f:
+        csv.writer(f).writerows(lignes)
 
 
 def remplir_faux_positif(phase, attaque, essai, valeur):
@@ -319,6 +344,7 @@ def un_essai(nom, phase, essai, duree, mac):
         sys.exit("[ERREUR] la route normale via fe80::1 n'est pas revenue; campagne arrêtée pour protéger les mesures.")
     if nom == "fake_dhcpv6":
         relancer_client_dhcp("victim1")
+    compteur_ns_avant = lire_compteur_ns_flood() if phase == "apres" and nom == "ns_flood" else None
     duree_detecteur = 160 if nom == "ns_flood" else duree
     proc_det, chemin_log = demarrer_detecteur(phase, nom, essai, duree_detecteur, mac)
     time.sleep(2)
@@ -331,7 +357,16 @@ def un_essai(nom, phase, essai, duree, mac):
              "-i", "1", CIBLE_PING], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     proc_att = lancer_attaque(nom, phase, essai, duree, mac)
-    if nom == "fake_dhcpv6":
+    if nom == "na_spoof":
+        # Le cache vient d'être vidé. Une sonde unique provoque une résolution
+        # de voisin pendant que l'écouteur NA est déjà actif.
+        time.sleep(1)
+        sonde = subprocess.run(
+            ["docker", "exec", f"{LAB}-victim1", "ping", "-6", "-c", "1", "-W", "2", ROUTEUR_IP],
+            capture_output=True, text=True, timeout=5,
+        )
+        print(f"    sonde victime -> routeur : code={sonde.returncode}")
+    elif nom == "fake_dhcpv6":
         time.sleep(1)
         # Le bail déjà actif peut empêcher un Solicit. Le renouvèlement force
         # le client à solliciter pendant que le faux serveur écoute.
@@ -378,6 +413,15 @@ def un_essai(nom, phase, essai, duree, mac):
         fixer_succes(phase, nom, essai, reussite_mesuree)
     else:
         print(f"    (pas de preuve côté victime pour {nom}, succes reste tel quel)")
+
+    if phase == "apres" and nom == "ns_flood":
+        compteur_ns_apres = lire_compteur_ns_flood()
+        if compteur_ns_avant is not None and compteur_ns_apres is not None:
+            delta = max(0, compteur_ns_apres - compteur_ns_avant)
+            ajouter_commentaire_csv(phase, nom, essai, f"ns_flood_bloques_delta={delta}")
+            print(f"    compteur ns_flood_bloques pour cet essai : +{delta}")
+        else:
+            print("    [ATTENTION] compteur ns_flood_bloques indisponible; delta non mesuré.")
 
     proc_det.wait(timeout=max(15, duree_detecteur + 10))
     bilan = lire_bilan_detecteur(chemin_log)
