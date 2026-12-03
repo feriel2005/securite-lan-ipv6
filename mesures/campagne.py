@@ -345,7 +345,7 @@ def un_essai(nom, phase, essai, duree, mac):
     if nom == "fake_dhcpv6":
         relancer_client_dhcp("victim1")
     compteur_ns_avant = lire_compteur_ns_flood() if phase == "apres" and nom == "ns_flood" else None
-    duree_detecteur = 160 if nom == "ns_flood" else duree
+    duree_detecteur = 160 if nom == "ns_flood" else (180 if nom == "fake_dhcpv6" else duree)
     proc_det, chemin_log = demarrer_detecteur(phase, nom, essai, duree_detecteur, mac)
     time.sleep(2)
     
@@ -381,7 +381,7 @@ def un_essai(nom, phase, essai, duree, mac):
     # On the VM the 2,000 Scapy packets took about 70–85 seconds to send,
     # despite a 15-second requested window. Allow the whole bounded send to
     # finish before advancing to another attack (prevents overlap).
-    timeout_att = max(duree + 30, 160) if nom == "ns_flood" else (duree + 70 if nom == "fake_dhcpv6" else duree + 30)
+    timeout_att = max(duree + 30, 160) if nom == "ns_flood" else (max(duree + 120, 180) if nom == "fake_dhcpv6" else duree + 30)
     preuve_na_pendant = False
     if nom == "na_spoof":
         fin = time.time() + timeout_att
