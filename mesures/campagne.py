@@ -355,6 +355,13 @@ def un_essai(nom, phase, essai, duree, mac):
         proc_ping = subprocess.Popen(
             ["docker", "exec", f"{LAB}-victim1", "ping", "-6", "-c", str(max(duree - 4, 3)),
              "-i", "1", CIBLE_PING], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif nom == "fake_dhcpv6":
+        time.sleep(1)
+        docker_exec("victim1", "dhclient", "-6", "-r", "eth1", timeout=10)
+        proc_ping = subprocess.Popen(
+            ["docker", "exec", f"{LAB}-victim1", "dhclient", "-6", "-N", "eth1"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    
 
     proc_att = lancer_attaque(nom, phase, essai, duree, mac)
     if nom == "na_spoof":
