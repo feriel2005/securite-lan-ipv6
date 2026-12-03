@@ -389,7 +389,12 @@ def un_essai(nom, phase, essai, duree, mac):
             if cache_usurpe("victim1") or cache_usurpe("victim2"):
                 preuve_na_pendant = True
             time.sleep(1)
-    proc_att.wait(timeout=timeout_att)
+    try:
+        proc_att.wait(timeout=timeout_att)
+    except subprocess.TimeoutExpired:
+        proc_att.kill()
+        proc_att.wait(timeout=10)
+        raise
 
     
     if proc_ping:
@@ -430,7 +435,11 @@ def un_essai(nom, phase, essai, duree, mac):
         else:
             print("    [ATTENTION] compteur ns_flood_bloques indisponible; delta non mesuré.")
 
-    proc_det.wait(timeout=max(15, duree_detecteur + 10))
+    try:
+        proc_det.wait(timeout=max(15, duree_detecteur + 10))
+    except subprocess.TimeoutExpired:
+        proc_det.kill()
+        proc_det.wait(timeout=10)
     bilan = lire_bilan_detecteur(chemin_log)
     if bilan:
         remplir_faux_positif(phase, nom, essai, bilan.get("ra_legitimes_bloques"))
