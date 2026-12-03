@@ -185,7 +185,7 @@ def relancer_client_dhcp(victime):
     r = docker_exec(victime, "sh", "-c", commande, timeout=10)
     if r.returncode != 0:
         sys.exit(f"[ERREUR] impossible de relancer DHCPv6 sur {victime} : {r.stderr.strip()}")
-    fin = time.time() + 12
+    fin = time.time() + 25
     while time.time() < fin:
         etat = docker_exec(victime, "ip", "-6", "-o", "addr", "show", "dev", "eth1", "scope", "global", timeout=10)
         if etat.returncode == 0 and any(
@@ -381,7 +381,7 @@ def un_essai(nom, phase, essai, duree, mac):
     # On the VM the 2,000 Scapy packets took about 70–85 seconds to send,
     # despite a 15-second requested window. Allow the whole bounded send to
     # finish before advancing to another attack (prevents overlap).
-    timeout_att = max(duree + 30, 160) if nom == "ns_flood" else duree + 30
+    timeout_att = max(duree + 30, 160) if nom == "ns_flood" else (duree + 70 if nom == "fake_dhcpv6" else duree + 30)
     preuve_na_pendant = False
     if nom == "na_spoof":
         fin = time.time() + timeout_att
