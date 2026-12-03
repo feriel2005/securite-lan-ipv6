@@ -1,0 +1,3 @@
+# detection phase=apres essai=1 mac_routeur=aa:c1:ab:f6:92:60 ports=['eth1', 'eth2', 'eth3', 'eth4']
+{"t": "2026-11-30T20:21:25.596", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::a8c1:abff:fe94:cbfc", "type": "ADVERTISE"}}
+# bilan {"alertes": {"faux_DHCPv6": 1}, "attaquant_mac": "aa:c1:ab:94:cb:fc", "ra_legitimes_vus": {"eth1": 4, "eth2": 4, "eth3": 3, "eth4": 3}, "ra_legitimes_bloques": 1, "debit_max_ns_na_par_s": 5, "par_type": {"DHCPV6": {"vues_entree_eth4": 1, "revues_sur_autres_ports": 0, "verdict": "bloquee"}}}

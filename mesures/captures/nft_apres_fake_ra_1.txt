@@ -1,0 +1,2 @@
+Error: syntax error, options must be specified before commands
+nft list ruleset -a 

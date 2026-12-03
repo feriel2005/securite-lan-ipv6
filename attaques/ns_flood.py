@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """
-ns_flood.py — Saturation du cache de voisins (Neighbor Cache Exhaustion)
+ns_flood.py — Génération contrôlée de NS pour tester le limiteur ND
 
 Critère de réussite (CONTRAT.md §6) :
     le cache de voisins du ROUTEUR est plein, ou le ping échoue.
 
-Ce script envoie un flot de Neighbor Solicitation (NS) vers des adresses
-IPv6 ALÉATOIRES du sous-réseau du routeur. À chaque NS, le routeur doit
-créer une entrée "INCOMPLETE" dans son cache de voisins en attendant une
-réponse qui ne viendra jamais (adresses inexistantes) -> le cache se remplit
-de déchets jusqu'à saturation (ou jusqu'à la limite du noyau, gc_thresh3).
+Ce script envoie des NS de type DAD (source IPv6 ::) vers des adresses
+aléatoires du préfixe du laboratoire. Ils peuvent servir à observer le
+limiteur nftables, mais ils ne créent pas une entrée distincte dans le cache
+du routeur : ce script, dans cette forme, ne peut donc pas démontrer une
+saturation du cache. Le succès doit rester fondé sur une mesure réelle du
+cache ou sur une perte de ping, jamais sur le nombre de paquets envoyés.
 
-Étapes suivies pour saturer le cache de voisins du routeur (cf. CONTRAT.md §6) :
-  1. générer une plage d'adresses aléatoires dans le sous-réseau du routeur -> _generer_adresses_aleatoires
-  2. construire et envoyer un NS par adresse, en rafale                      -> _envoyer_rafale
+Étapes pour mesurer une rafale de NS et le comportement du limiteur :
+  1. générer une plage d'adresses aléatoires dans le préfixe du laboratoire -> _generer_adresses_aleatoires
+  2. construire et envoyer des NS DAD à débit contrôlé                      -> _envoyer_rafale
   3. fixer débit et durée pour comparer avant/après                         -> --debit / --duree
   4. relever `ip -6 neigh show dev eth1 | wc -l` côté ROUTEUR                -> voir mesurer_cache_routeur.py (séparé, lancé depuis l'hôte)
   5. vérifier l'impact sur le ping et la latence                             -> --ping-cible
-  6. ajuster le volume/la taille du cache si l'effet est invisible          -> --debit, --nb-adresses
+  6. interpréter la réussite depuis le cache réel et le ping                 -> mesurer_cache_routeur.py
   7. noter les résultats                                                    -> log_resultat
 
 IMPORTANT : ce script ne peut PAS lire le cache du routeur depuis le
@@ -72,17 +73,15 @@ def generer_adresses_aleatoires(prefixe_str, nb):
 
 
 def construire_ns(mac_attaquant, cible_ip):
-    """NS classique vers l'adresse multicast "solicited-node" correspondant
-    à cible_ip (comme le ferait un vrai hôte cherchant à résoudre cible_ip).
-    Scapy calcule l'adresse multicast de destination automatiquement si on
-    ne la précise pas : IPv6(dst=cible_ip) + ND_NS se charge du bon ciblage
-    au niveau ICMPv6 ; ici on force explicitement le multicast solicited-node
-    pour rester fidèle au comportement réel d'une résolution de voisin.
+    """Construit une sonde NS de type DAD vers le multicast solicited-node.
+
+    Avec src=:: et sans option SLLA, c'est une sonde de détection d'adresse
+    dupliquée, pas une résolution classique qui apprendrait un voisin.
     """
     octets = ipaddress.IPv6Address(cible_ip).packed[-3:]
     multicast_dst = "ff02::1:ff%02x:%02x%02x" % (octets[0], octets[1], octets[2])
     eth = Ether(src=mac_attaquant, dst="33:33:ff:%02x:%02x:%02x" % tuple(octets)) #33:33:xx:xx:xx:xx est la règle de conversion IPv6 multicast → MAC Ethernet (toujours ce préfixe 33:33)
-    ip6 = IPv6(src="::", dst=multicast_dst)  # src=:: car on ne possède pas encore l'adresse (comme un vrai DAD/NS)
+    ip6 = IPv6(src="::", dst=multicast_dst, hlim=255)  # NS DAD : hop limit requis par Neighbor Discovery
     ns = ICMPv6ND_NS(tgt=cible_ip)
     return eth / ip6 / ns
 
@@ -153,13 +152,13 @@ def main():
         latence_apres = mesurer_latence_ping(args.ping_cible, args.iface, count=4)
         print(f"[*] Latence après attaque vers {args.ping_cible} : {latence_apres} ms")
 
-    # Pas de lecture directe du cache routeur ici (interdit depuis l'attaquant) :
-    # succès provisoire = rafale bien envoyée + (si mesuré) perte de ping ou forte hausse de latence.
+    # Le cache du routeur n'est pas consulté depuis l'attaquant. La campagne
+    # complète le verdict avec le cache réel; ici seule une perte de ping est
+    # une preuve d'impact disponible.
     perte_ping = args.ping_cible and not args.dry_run and latence_apres is None
-    hausse_latence = (
-        latence_avant is not None and latence_apres is not None and latence_apres > 2 * latence_avant
-    )
-    succes_provisoire = args.dry_run or perte_ping or hausse_latence or envoyes >= args.nb_adresses
+    # Envoyer les paquets ne prouve pas l'impact. La campagne complète ce
+    # verdict avec le cache réel du routeur et le ping de contrôle.
+    succes_provisoire = bool(perte_ping)
 
     commentaire = (
         f"adresses_envoyees={envoyes}/{args.nb_adresses}, debit_vise={args.debit}pkt/s, "
@@ -177,6 +176,7 @@ def main():
         latence_ms=latence_apres if latence_apres is not None else latence_avant,
         faux_positif=False,
         commentaire=commentaire,
+        dry_run=args.dry_run,
     )
 
     print(f"\n[FIN] {envoyes} NS envoyés. succes_provisoire={succes_provisoire}")
