@@ -1,0 +1,2 @@
+attaque,phase,essais,reussies,taux_reussite_pct,taux_blocage_pct,faux_positifs,cache_voisins_moy,latence_moy_ms
+fake_ra,avant,1,1,100.0,0.0,0,,0.08

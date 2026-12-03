@@ -1,0 +1,12 @@
+# detection phase=avant essai=1 mac_routeur=aa:c1:ab:9e:0c:c2 ports=['eth1', 'eth2', 'eth3', 'eth4']
+{"t": "2026-11-28T14:55:07.314", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:08.354", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:09.369", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:10.808", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:11.729", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:11.882", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:13.077", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:14.174", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:15.504", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+{"t": "2026-11-28T14:55:16.522", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:31:de:f6", "mac_vraie_routeur": "aa:c1:ab:9e:0c:c2"}}
+# bilan {"alertes": {"usurpation_NA": 10}, "attaquant_mac": "aa:c1:ab:31:de:f6", "ra_legitimes_vus": {"eth1": 2, "eth2": 2, "eth3": 2, "eth4": 2}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 6, "par_type": {"NA": {"vues_entree_eth4": 10, "revues_sur_autres_ports": 24, "verdict": "passee"}}}
