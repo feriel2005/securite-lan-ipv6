@@ -1,2 +1,9 @@
 attaque,phase,essais,reussies,taux_reussite_pct,taux_blocage_pct,faux_positifs,cache_voisins_moy,latence_moy_ms
-fake_ra,avant,1,1,100.0,0.0,0,,0.08
+fake_dhcpv6,apres,3,0,0.0,100.0,0.0,,1.02
+fake_dhcpv6,avant,3,3,100.0,0.0,0.0,,0.07
+fake_ra,apres,3,0,0.0,100.0,0.0,,0.1
+fake_ra,avant,3,3,100.0,0.0,0.0,,0.08
+na_spoof,apres,3,0,0.0,100.0,0.0,,0.12
+na_spoof,avant,3,0,0.0,100.0,0.0,,0.06
+ns_flood,apres,3,0,0.0,100.0,0.0,7.0,0.08
+ns_flood,avant,3,0,0.0,100.0,0.0,7.0,0.28

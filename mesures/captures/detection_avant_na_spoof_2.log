@@ -1,18 +1,17 @@
-# detection phase=avant essai=2 mac_routeur=aa:c1:ab:f6:92:60 ports=['eth1', 'eth2', 'eth3', 'eth4']
-{"t": "2026-11-30T15:04:05.543", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:06.561", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:07.583", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:08.625", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:09.649", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:09.683", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:10.678", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:11.723", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:12.741", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:13.772", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:14.798", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:15.816", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:16.873", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:17.907", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:18.954", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-{"t": "2026-11-30T15:04:20.032", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:94:cb:fc", "mac_vraie_routeur": "aa:c1:ab:f6:92:60"}}
-# bilan {"alertes": {"usurpation_NA": 16}, "attaquant_mac": "aa:c1:ab:94:cb:fc", "ra_legitimes_vus": {"eth1": 5, "eth2": 5, "eth3": 5, "eth4": 5}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 4, "par_type": {"NA": {"vues_entree_eth4": 16, "revues_sur_autres_ports": 42, "verdict": "passee"}}}
+# detection phase=avant essai=2 mac_routeur=aa:c1:ab:34:0e:7e ports=['eth1', 'eth2', 'eth3', 'eth4']
+{"t": "2026-12-03T21:03:40.565", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:41.581", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:42.590", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:43.602", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:44.615", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:45.626", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:46.638", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:47.652", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:48.660", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:49.678", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:50.690", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:51.704", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:52.717", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:53.732", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+{"t": "2026-12-03T21:03:54.746", "alerte": "usurpation_NA", "port": "eth4", "detail": {"cible": "2001:db8:10:10::1", "mac_annoncee": "aa:c1:ab:14:84:da", "mac_vraie_routeur": "aa:c1:ab:34:0e:7e"}}
+# bilan {"alertes": {"usurpation_NA": 15}, "attaquant_mac": "aa:c1:ab:14:84:da", "ra_legitimes_vus": {"eth1": 3, "eth2": 3, "eth3": 3, "eth4": 3}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 2, "par_type": {"NA": {"vues_entree_eth4": 15, "revues_sur_autres_ports": 42, "verdict": "passee"}}}

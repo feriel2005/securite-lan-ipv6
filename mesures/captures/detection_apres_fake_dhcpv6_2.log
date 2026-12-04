@@ -1,2 +1,4 @@
-# detection phase=apres essai=2 mac_routeur=aa:c1:ab:f6:92:60 ports=['eth1', 'eth2', 'eth3', 'eth4']
-# bilan {"alertes": {}, "attaquant_mac": null, "ra_legitimes_vus": {"eth1": 4, "eth2": 4, "eth3": 4, "eth4": 4}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 0, "par_type": {}}
+# detection phase=apres essai=2 mac_routeur=aa:c1:ab:34:0e:7e ports=['eth1', 'eth2', 'eth3', 'eth4']
+{"t": "2026-12-03T22:04:57.038", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::a8c1:abff:fe14:84da", "type": "ADVERTISE"}}
+{"t": "2026-12-03T22:04:57.222", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::a8c1:abff:fe14:84da", "type": "ADVERTISE"}}
+# bilan {"alertes": {"faux_DHCPv6": 2}, "attaquant_mac": "aa:c1:ab:14:84:da", "ra_legitimes_vus": {"eth1": 7, "eth2": 7, "eth3": 7, "eth4": 7}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 4, "par_type": {"DHCPV6": {"vues_entree_eth4": 2, "revues_sur_autres_ports": 0, "verdict": "bloquee"}}}

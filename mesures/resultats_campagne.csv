@@ -1,10 +1,25 @@
 phase,attaque,essai,succes,cache_voisins,latence_ms,faux_positif,commentaire,horodatage
-avant,ns_flood,1,0,7,0.38,0,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-11-30T17:30:55
-avant,ns_flood,2,0,7,0.29,0,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-11-30T17:33:46
-avant,ns_flood,3,0,7,0.28,0,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-11-30T17:36:42
-avant,fake_dhcpv6,1,1,,0.22,0,"solicits_vus=1, requests_vus=1, victoires=1, fake_dns=2001:db8:10:10::66.",2026-11-30T17:38:39
-avant,fake_dhcpv6,2,1,,0.33,0,"solicits_vus=1, requests_vus=1, victoires=1, fake_dns=2001:db8:10:10::66.",2026-11-30T17:39:13
-avant,fake_dhcpv6,3,1,,0.27,0,"solicits_vus=1, requests_vus=1, victoires=1, fake_dns=2001:db8:10:10::66.",2026-11-30T17:39:46
-apres,fake_dhcpv6,1,1,,0.78,0,"solicits_vus=1, requests_vus=1, victoires=0, fake_dns=2001:db8:10:10::66.",2026-11-30T17:49:48
-apres,fake_dhcpv6,2,1,,0.13,0,"solicits_vus=1, requests_vus=1, victoires=0, fake_dns=2001:db8:10:10::66.",2026-11-30T17:50:25
-apres,fake_dhcpv6,3,1,,0.32,0,"solicits_vus=1, requests_vus=1, victoires=0, fake_dns=2001:db8:10:10::66.",2026-11-30T17:51:00
+avant,fake_ra,1,1,,0.07,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=3.",2026-12-03T21:01:57
+avant,fake_ra,2,1,,0.07,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=3.",2026-12-03T21:02:21
+avant,fake_ra,3,1,,0.10,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=3.",2026-12-03T21:02:44
+avant,na_spoof,1,0,,0.05,0,"ns_vus=1, na_envoyes=16, paquets_detournes=0, mode=mitm.",2026-12-03T21:03:35
+avant,na_spoof,2,0,,0.05,0,"ns_vus=0, na_envoyes=15, paquets_detournes=0, mode=mitm.",2026-12-03T21:03:57
+avant,na_spoof,3,0,,0.08,0,"ns_vus=0, na_envoyes=15, paquets_detournes=0, mode=mitm.",2026-12-03T21:04:21
+avant,ns_flood,1,0,7,0.07,,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-12-03T21:05:07
+avant,ns_flood,2,0,7,0.68,,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-12-03T21:12:48
+avant,ns_flood,3,0,7,0.10,0,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-12-03T21:19:49
+avant,fake_dhcpv6,1,1,,0.07,0,"solicits_vus=2, requests_vus=5, victoires=1, fake_dns=2001:db8:10:10::66.",2026-12-03T21:36:03
+avant,fake_dhcpv6,2,1,,0.06,0,"solicits_vus=1, requests_vus=6, victoires=1, fake_dns=2001:db8:10:10::66.",2026-12-03T21:37:19
+avant,fake_dhcpv6,3,1,,0.08,0,"solicits_vus=1, requests_vus=6, victoires=1, fake_dns=2001:db8:10:10::66.",2026-12-03T21:37:58
+apres,fake_ra,1,0,,0.17,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=0.",2026-12-03T21:43:22
+apres,fake_ra,2,0,,0.09,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=0.",2026-12-03T21:43:46
+apres,fake_ra,3,0,,0.05,0,"mode=mitm, src=fe80::2, prf=high, ra_envoyes=15, ns_vers_nous=0.",2026-12-03T21:44:35
+apres,na_spoof,1,0,,0.05,0,"ns_vus=1, na_envoyes=16, paquets_detournes=0, mode=mitm.",2026-12-03T21:44:56
+apres,na_spoof,2,0,,0.10,0,"ns_vus=0, na_envoyes=10, paquets_detournes=0, mode=mitm.",2026-12-03T21:45:20
+apres,na_spoof,3,0,,0.22,0,"ns_vus=0, na_envoyes=15, paquets_detournes=0, mode=mitm.",2026-12-03T21:45:44
+apres,ns_flood,1,0,,0.06,0,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-12-03T21:54:38
+apres,ns_flood,2,0,,0.06,0,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l).",2026-12-03T21:54:50
+apres,ns_flood,3,0,7,0.11,,"adresses_envoyees=2000/2000, debit_vise=200.0pkt/s, ping_perdu=False. Relever le cache REEL avec mesurer_cache_routeur.py depuis l'hôte (docker exec router ip -6 neigh show dev eth1 | wc -l). ns_flood_bloques_delta=9377",2026-12-03T21:55:13
+apres,fake_dhcpv6,1,0,,0.20,0,"solicits_vus=3, requests_vus=0, victoires=0, fake_dns=2001:db8:10:10::66.",2026-12-03T22:04:00
+apres,fake_dhcpv6,2,0,,2.78,0,"solicits_vus=2, requests_vus=0, victoires=0, fake_dns=2001:db8:10:10::66.",2026-12-03T22:04:59
+apres,fake_dhcpv6,3,0,,0.07,0,"solicits_vus=1, requests_vus=6, victoires=0, fake_dns=2001:db8:10:10::66.",2026-12-03T22:08:25

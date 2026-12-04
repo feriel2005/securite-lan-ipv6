@@ -1,17 +1,17 @@
-# detection phase=avant essai=2 mac_routeur=aa:c1:ab:f6:92:60 ports=['eth1', 'eth2', 'eth3', 'eth4']
-{"t": "2026-11-30T15:02:39.547", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:40.593", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:41.615", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:42.684", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:43.728", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:44.767", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:45.809", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:46.853", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:47.910", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:48.968", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:50.024", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:51.048", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:52.082", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:53.170", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-{"t": "2026-11-30T15:02:54.241", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:94:cb:fc", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
-# bilan {"alertes": {"faux_RA": 15}, "attaquant_mac": "aa:c1:ab:94:cb:fc", "ra_legitimes_vus": {"eth1": 3, "eth2": 3, "eth3": 3, "eth4": 3}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 4, "par_type": {"RA": {"vues_entree_eth4": 15, "revues_sur_autres_ports": 42, "verdict": "passee"}}}
+# detection phase=avant essai=2 mac_routeur=aa:c1:ab:34:0e:7e ports=['eth1', 'eth2', 'eth3', 'eth4']
+{"t": "2026-12-03T21:02:04.052", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:05.062", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:06.074", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:07.086", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:08.098", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:09.106", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:10.120", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:11.135", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:12.146", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:13.155", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:14.171", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:15.181", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:16.195", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:17.203", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+{"t": "2026-12-03T21:02:18.226", "alerte": "faux_RA", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::2", "preference": 1, "lifetime": 1800}}
+# bilan {"alertes": {"faux_RA": 15}, "attaquant_mac": "aa:c1:ab:14:84:da", "ra_legitimes_vus": {"eth1": 4, "eth2": 4, "eth3": 4, "eth4": 4}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 1, "par_type": {"RA": {"vues_entree_eth4": 15, "revues_sur_autres_ports": 42, "verdict": "passee"}}}
