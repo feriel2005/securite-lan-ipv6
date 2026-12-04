@@ -1,5 +1,4 @@
-# detection phase=avant essai=1 mac_routeur=aa:c1:ab:34:0e:7e ports=['eth1', 'eth2', 'eth3', 'eth4']
-{"t": "2026-12-03T21:35:47.732", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::a8c1:abff:fe14:84da", "type": "ADVERTISE"}}
-{"t": "2026-12-03T21:35:47.750", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::a8c1:abff:fe14:84da", "type": "REPLY"}}
-{"t": "2026-12-03T21:35:57.349", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:14:84:da", "ip_src": "fe80::a8c1:abff:fe14:84da", "type": "ADVERTISE"}}
-# bilan {"alertes": {"faux_DHCPv6": 3}, "attaquant_mac": "aa:c1:ab:14:84:da", "ra_legitimes_vus": {"eth1": 3, "eth2": 3, "eth3": 3, "eth4": 3}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 4, "par_type": {"DHCPV6": {"vues_entree_eth4": 3, "revues_sur_autres_ports": 2, "verdict": "passee"}}}
+# detection phase=avant essai=1 mac_routeur=aa:c1:ab:34:f6:ce ports=['eth1', 'eth2', 'eth3', 'eth4']
+{"t": "2026-12-04T02:05:56.059", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:26:1e:df", "ip_src": "fe80::a8c1:abff:fe26:1edf", "type": "ADVERTISE"}}
+{"t": "2026-12-04T02:05:56.095", "alerte": "faux_DHCPv6", "port": "eth4", "detail": {"mac_src": "aa:c1:ab:26:1e:df", "ip_src": "fe80::a8c1:abff:fe26:1edf", "type": "REPLY"}}
+# bilan {"alertes": {"faux_DHCPv6": 2}, "attaquant_mac": "aa:c1:ab:26:1e:df", "ra_legitimes_vus": {"eth1": 27, "eth2": 27, "eth3": 27, "eth4": 27}, "ra_legitimes_bloques": 0, "debit_max_ns_na_par_s": 4, "par_type": {"DHCPV6": {"vues_entree_eth4": 2, "revues_sur_autres_ports": 1, "verdict": "passee"}}}

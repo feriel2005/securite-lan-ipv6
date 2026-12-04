@@ -1,0 +1,43 @@
+table ip nat { # handle 1
+	chain DOCKER_OUTPUT { # handle 1
+		ip daddr 127.0.0.11 tcp dport 53 counter packets 0 bytes 0 xt target "DNAT" # handle 9
+		ip daddr 127.0.0.11 udp dport 53 counter packets 0 bytes 0 xt target "DNAT" # handle 7
+	}
+
+	chain OUTPUT { # handle 2
+		type nat hook output priority dstnat; policy accept;
+		ip daddr 127.0.0.11 counter packets 0 bytes 0 jump DOCKER_OUTPUT # handle 3
+	}
+
+	chain DOCKER_POSTROUTING { # handle 4
+		ip saddr 127.0.0.11 tcp sport 41443 counter packets 0 bytes 0 xt target "SNAT" # handle 10
+		ip saddr 127.0.0.11 udp sport 46229 counter packets 0 bytes 0 xt target "SNAT" # handle 8
+	}
+
+	chain POSTROUTING { # handle 5
+		type nat hook postrouting priority srcnat; policy accept;
+		ip daddr 127.0.0.11 counter packets 0 bytes 0 jump DOCKER_POSTROUTING # handle 6
+	}
+}
+table bridge filtrage { # handle 21
+	chain forward { # handle 1
+		type filter hook forward priority 0; policy accept;
+		iifname != "eth1" icmpv6 type nd-router-advert counter packets 0 bytes 0 drop comment "RA Guard : faux routeur" # handle 2
+		iifname != "eth1" udp sport 547 counter packets 0 bytes 0 drop comment "DHCPv6 Guard : faux serveur" # handle 3
+	}
+}
+table bridge nd_guard { # handle 23
+	counter na_spoof_bloques { # handle 2
+		packets 0 bytes 0
+	}
+
+	counter ns_flood_bloques { # handle 3
+		packets 5162 bytes 330424
+	}
+
+	chain forward { # handle 1
+		type filter hook forward priority filter; policy accept;
+		iifname { "eth2", "eth3", "eth4" } icmpv6 type nd-neighbor-advert icmpv6 taddr { 2001:db8:10:10::1, fe80::1 } counter name "na_spoof_bloques" drop # handle 6
+		iifname { "eth2", "eth3", "eth4" } icmpv6 type nd-neighbor-solicit meter ns_par_port size 65535 { iifname limit rate over 20/second burst 30 packets } counter name "ns_flood_bloques" drop # handle 9
+	}
+}

@@ -10,8 +10,8 @@ table ip nat { # handle 1
 	}
 
 	chain DOCKER_POSTROUTING { # handle 4
-		ip saddr 127.0.0.11 tcp sport 40133 counter packets 0 bytes 0 xt target "SNAT" # handle 10
-		ip saddr 127.0.0.11 udp sport 36765 counter packets 0 bytes 0 xt target "SNAT" # handle 8
+		ip saddr 127.0.0.11 tcp sport 41443 counter packets 0 bytes 0 xt target "SNAT" # handle 10
+		ip saddr 127.0.0.11 udp sport 46229 counter packets 0 bytes 0 xt target "SNAT" # handle 8
 	}
 
 	chain POSTROUTING { # handle 5
